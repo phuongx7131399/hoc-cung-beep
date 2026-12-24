@@ -15,29 +15,46 @@ const ding=n=>{fx.src=`audio/fx-${n}.mp3`;fx.play().catch(()=>{})};
 
 const spk=`<svg viewBox="0 0 24 24" class="art" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9Z" fill="#22304F"/><path d="M16 8q4 4 0 8M18.5 5q7 7 0 14" fill="none" stroke="#22304F" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 const star=`<svg class="done" viewBox="-34 -34 68 68" role="img" aria-label="Đã xong"><path d="${A.star}" fill="#FFC93C" stroke="#22304F" stroke-width="5" stroke-linejoin="round"/></svg>`;
-const STOPS=[['words','Words','Từ mới','pencil','#FFE08A'],['grammar','Grammar','Ghép câu','ruler','#C4F3EF'],['chant','Chant','Đọc theo nhịp','door','#FFC4BC'],['phonics','Phonics','Âm a b c d','apple','#D6F0B8'],['reading','Reading','Đọc truyện','book','#CFE0FF'],['skills','Skills','Nghe, nói, viết','bag','#E2D8FF']];
+// Mục lục: [mã, tên tiếng Việt, tên tiếng Anh, bé sẽ làm gì, số phút ước tính, hình, màu]
+const PARTS=[['video','Xem video','Story',"Truyện \"What's in the bag?\", trả lời 3 câu",2,'cat','#FFD9B0'],
+['words','Từ mới','Words','5 đồ dùng: pen, pencil, rubber, ruler, book',2,'pencil','#FFE08A'],
+['grammar','Ghép câu','Grammar',"Hỏi What's this? Đáp It's a pen.",2,'ruler','#C4F3EF'],
+['chant','Đọc theo nhịp','Chant','Thêm 5 từ: bag, folder, door, window, bookcase',2,'door','#FFC4BC'],
+['phonics','Âm và chữ','Phonics','Âm đầu a, b, c, d',2,'apple','#D6F0B8'],
+['reading','Đọc truyện','Reading','Đọc 4 dòng, chọn đúng hay sai',2,'book','#CFE0FF'],
+['skills','Nghe, nói, viết','Skills','Nghe chọn hình, thu âm giọng bé, đếm từ',3,'bag','#E2D8FF']];
+const nextPart=()=>PARTS.find(p=>!done[p[0]]);
+const open=k=>k==='video'?video():nav(k);
+const tocRows=cur=>PARTS.map((p,i)=>`<li><button class="part" style="--c:${p[6]}" data-k="${p[0]}"${p[0]===cur?' aria-current="step"':''}><span class="num">${i+1}</span><span class="txt"><b>${p[1]} <i lang="en">${p[2]}</i></b><small>${p[3]}</small><small class="min">${p[0]===cur?'Đang học':'Khoảng '+p[4]+' phút'}</small></span>${done[p[0]]?star:A.svg(p[5])}</button></li>`).join('');
 
 function go(name){cleanup?.();cleanup=null;stopAll();view++;scrollTo(0,0);app.innerHTML='';(({home,parents,words,grammar,chant,phonics,reading,skills})[name]||home)()}
 const route=()=>go(location.hash.slice(1)||'home'),nav=n=>{location.hash==='#'+n?route():location.hash=n};
 addEventListener('hashchange',route);
-function head(t,sub){
- app.innerHTML=`<header class="bar"><button class="back" aria-label="Về trang chính">←</button><div><h2>${t}</h2><p>${sub}</p></div></header><div id="b"></div>`;
- app.querySelector('.back').onclick=()=>nav('home');return app.querySelector('#b')}
+function head(k){
+ const i=PARTS.findIndex(p=>p[0]===k),p=PARTS[i];
+ app.innerHTML=`<header class="bar"><button class="back" aria-label="Về trang chính">←</button><div><h2>${p?p[1]:'Góc phụ huynh'}</h2><p>${p?`Phần ${i+1}/${PARTS.length} · ${p[2]}`:"Unit 1: What's this?"}</p></div><button class="toc">Mục lục</button></header><div id="b"></div>`;
+ app.querySelector('.back').onclick=()=>nav('home');app.querySelector('.toc').onclick=()=>toc(k);return app.querySelector('#b')}
+function toc(cur){
+ const d=document.createElement('dialog');d.className='sheet';d.setAttribute('aria-label','Mục lục Unit 1');
+ d.innerHTML=`<div class="top"><h2>Unit 1 có ${PARTS.length} phần</h2><button class="x" aria-label="Đóng mục lục">✕</button></div><ol class="parts">${tocRows(cur)}</ol>`;
+ document.body.append(d);const off=()=>d.close();d.onclose=()=>d.remove();d.querySelector('.x').onclick=off;d.onclick=e=>{if(e.target===d)off()};
+ addEventListener('hashchange',off,{once:true});
+ d.querySelectorAll('.part').forEach(b=>b.onclick=()=>{off();if(b.dataset.k!==cur)open(b.dataset.k)});d.showModal()}
 const wiggle=b=>{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad')};
 function finish(k,box){
- save(k);ding('ding');const n=STOPS[STOPS.findIndex(s=>s[0]===k)+1];
- box.innerHTML=`<section class="panel finish pop">${A.face('beep')}<h3>Great job!</h3><div class="row"><button class="btn alt" data-a>Chơi lại</button><button class="btn" data-n>${n?'Tiếp: '+n[1]:'Về trang chính'}</button></div></section>`;
- box.querySelector('[data-a]').onclick=()=>go(k);box.querySelector('[data-n]').onclick=()=>nav(n?n[0]:'home');
+ save(k);ding('ding');const n=PARTS[PARTS.findIndex(p=>p[0]===k)+1]||nextPart(),all=!nextPart();
+ box.innerHTML=`<section class="panel finish pop">${A.face('beep')}<h3>Great job!</h3>${all?'<p>Bé đã xong cả Unit 1 rồi!</p>':''}<div class="row"><button class="btn alt" data-a>Chơi lại</button><button class="btn" data-n>${n&&!all?'Tiếp: '+n[1]:'Về trang chính'}</button></div></section>`;
+ box.querySelector('[data-a]').onclick=()=>go(k);box.querySelector('[data-n]').onclick=()=>n&&!all?open(n[0]):nav('home');
  box.querySelector('[data-n]').focus({preventScroll:true});box.scrollIntoView({block:'nearest'});later(()=>say('great'),500)}
 
 // ---- trang chính ----
 function home(){
- app.innerHTML=`<section class="hero"><div><h1>What's this?</h1><p>Unit 1: đồ dùng ở lớp. Xem video rồi chơi cùng Mina và Beep nhé!</p></div>${A.face('beep')}</section>
- <button class="poster" aria-label="Xem video What's in the bag?"><div id="ps"></div><b>▶ Xem video</b></button>
- <nav class="stops">${STOPS.map(s=>`<button class="stop" style="background:${s[4]}" data-k="${s[0]}"><span>${s[1]}<small>${s[2]}</small></span>${A.svg(s[3])}${done[s[0]]?star:''}</button>`).join('')}</nav>
- <button class="parent"><span>Góc phụ huynh<small>Hôm nay con học gì, 5 phút luyện ở nhà</small></span><span aria-hidden="true">→</span></button>`;
- Stage.make(app.querySelector('#ps')).render(5.6);
- app.querySelector('.poster').onclick=video;app.querySelectorAll('.stop').forEach(b=>b.onclick=()=>nav(b.dataset.k));app.querySelector('.parent').onclick=()=>nav('parents')}
+ const n=nextPart(),c=PARTS.filter(p=>done[p[0]]).length,at=PARTS.indexOf(n)+1;
+ app.innerHTML=`<section class="hero"><div><h1>What's this?</h1><p>Unit 1: học xong, con gọi tên được 10 đồ vật ở lớp và biết hỏi, đáp "Đây là cái gì?"</p></div>${A.face('beep')}</section>
+ <section class="go"><p role="status">${c?`Đã xong <b>${c}/${PARTS.length}</b> phần`:`<b>${PARTS.length} phần</b>, khoảng ${PARTS.reduce((a,p)=>a+p[4],0)} phút`}</p><div class="track" aria-hidden="true">${PARTS.map(p=>`<i class="${done[p[0]]?'on':''}"></i>`).join('')}</div><button class="btn" data-go>${n?(c?'Học tiếp':'Bắt đầu')+` phần ${at}: ${n[1]}`:'Xem lại từ đầu'}</button></section>
+ <h2 class="sec">Unit 1 có gì?</h2><ol class="parts">${tocRows()}</ol>
+ <button class="parent"><span>Góc phụ huynh<small>Nghĩa của từ, cách đọc, 5 phút luyện ở nhà</small></span><span aria-hidden="true">→</span></button>`;
+ app.querySelector('[data-go]').onclick=()=>open(n?n[0]:'video');app.querySelectorAll('.part').forEach(b=>b.onclick=()=>open(b.dataset.k));app.querySelector('.parent').onclick=()=>nav('parents')}
 
 // ---- video có điểm dừng ----
 function video(){
@@ -48,7 +65,7 @@ function video(){
  let i=0,hold=0,wrong=-1,ended=false,dead=false;
  const label=()=>pb.textContent=au.paused&&!hold?'▶':'❚❚',play=()=>au.play().catch(()=>{}).finally(label);
  const esc=e=>e.key==='Escape'&&close();
- const close=()=>{dead=true;au.pause();stopAll();v.remove();document.body.style.overflow='';removeEventListener('keydown',esc);cleanup=null;app.querySelector('.poster')?.focus({preventScroll:true})};
+ const close=()=>{dead=true;au.pause();stopAll();v.remove();document.body.style.overflow='';removeEventListener('keydown',esc);cleanup=null;if(!app.querySelector('#b'))home()};
  addEventListener('keydown',esc);cleanup=close;v.querySelector('[data-x]').onclick=close;
  pb.onclick=()=>{if(hold||ended)return;au.paused?play():au.pause();label()};
  const interactive=on=>st.cards.forEach(c=>on?c.setAttribute('tabindex','0'):c.removeAttribute('tabindex'));
@@ -77,12 +94,12 @@ function quiz(box,rounds,o){let n=0;(function next(){const r=rounds[n];
 const cardGrid=(ws,c='')=>`<div class="grid ${c}">${ws.map(w=>`<button class="card" data-w="${w}">${A.svg(w)}${w}</button>`).join('')}</div>`;
 const tapCards=(box,pre='w-')=>box.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{box.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');say(pre+b.dataset.w)});
 
-function words(){const b=head('Words','Từ mới của bài');
+function words(){const b=head('words');
  b.innerHTML=`<section class="panel"><h3>Chạm để nghe, rồi đọc theo</h3>${cardGrid(W5)}</section><div class="row"><button class="btn">Chơi nghe và chọn</button></div>`;tapCards(b);
  b.querySelector('.btn').onclick=()=>{b.innerHTML='<section class="panel"></section>';quiz(b.firstChild,shuf(W5).map(w=>({ans:w,clip:'touch-'+w,opts:shuf([w,...pick(W5,w,2)])})),{q:'Nghe và chạm đúng hình',ok:w=>`It's ${an(w)} ${w}!`,okClip:w=>'its-'+w,done:()=>finish('words',b)})}}
 
 // ---- ghép câu: kéo thả hoặc chạm ----
-function grammar(){const b=head('Grammar',"What's this? It's a …"),R=[['ruler',["What's",'this?'],'whats'],['ruler',["It's",'a','ruler.'],'its-ruler'],['pen',["It's",'a','pen.'],'its-pen'],['rubber',["It's",'a','rubber.'],'its-rubber']];let n=0;
+function grammar(){const b=head('grammar'),R=[['ruler',["What's",'this?'],'whats'],['ruler',["It's",'a','ruler.'],'its-ruler'],['pen',["It's",'a','pen.'],'its-pen'],['rubber',["It's",'a','rubber.'],'its-rubber']];let n=0;
  (function next(){const [it,ans,clip]=R[n];let mixd;do mixd=shuf(ans);while(mixd.join()===ans.join());
   b.innerHTML=`<section class="panel"><div class="ask"><button class="say" aria-label="Nghe câu">${spk}</button><span>${n?'Kéo từ vào ô để trả lời':'Kéo từ vào ô để hỏi'}</span></div><div class="pic">${A.svg(it)}</div><div class="slots">${ans.map(()=>'<div class="slot"></div>').join('')}</div><div class="tiles">${mixd.map(w=>`<button class="tile">${w}</button>`).join('')}</div><p class="msg" role="status"></p><div class="dots">${R.map((_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div></section>`;
   const slots=[...b.querySelectorAll('.slot')],pool=b.querySelector('.tiles'),msg=b.querySelector('.msg');let lock=false;
@@ -100,7 +117,7 @@ function grammar(){const b=head('Grammar',"What's this? It's a …"),R=[['ruler'
    t.onpointerup=end;t.onpointercancel=end;
    t.onclick=()=>{if(mv){mv=false;return}if(!lock)put(t,t.parentNode===pool?slots.find(s=>!s.firstChild):null)}})})()}
 
-function chant(){const b=head('Chant','Nghe, vỗ tay và đọc theo');
+function chant(){const b=head('chant');
  b.innerHTML=`<section class="panel"><h3>Chạm để nghe</h3>${cardGrid(W10.slice(5),'strip')}</section><section class="panel"><div class="pic"></div><p class="lyrics">What's this?</p><div class="row"><button class="btn">▶ Bắt đầu</button></div></section>`;tapCards(b);
  const au=new Audio('audio/chant.mp3'),btn=b.querySelector('.btn'),pic=b.querySelector('.pic'),ly=b.querySelector('.lyrics');let row=-1,raf;pic.innerHTML=A.svg('bag');
  const tick=()=>{const t=au.currentTime,k=T.chant.findIndex(r=>t>=r.s-.4&&t<r.e-.4);
@@ -110,11 +127,11 @@ function chant(){const b=head('Chant','Nghe, vỗ tay và đọc theo');
  au.onplay=()=>{stopAll();btn.textContent='❚❚ Tạm dừng';cancelAnimationFrame(raf);tick()};au.onpause=()=>{btn.textContent='▶ Tiếp tục';cancelAnimationFrame(raf)};au.onended=()=>finish('chant',b.lastChild);
  btn.onclick=()=>au.paused?au.play().catch(()=>{}):au.pause();cleanup=()=>{au.onpause=au.onended=null;au.pause();cancelAnimationFrame(raf)}}
 
-function phonics(){const P=['apple','bird','cat','dog'],b=head('Phonics','Âm đầu: a, b, c, d');
+function phonics(){const P=['apple','bird','cat','dog'],b=head('phonics');
  b.innerHTML=`<section class="panel"><h3>Chạm để nghe âm và từ</h3><div class="grid">${P.map(w=>`<button class="card" data-w="${w}"><span class="letter">${w[0].toUpperCase()}${w[0]}</span>${A.svg(w)}<span><b style="color:#C22F20">${w[0]}</b>${w.slice(1)}</span></button>`).join('')}</div></section><div class="row"><button class="btn">Chơi nghe âm đầu</button></div>`;tapCards(b,'p-');
  b.querySelector('.btn').onclick=()=>{b.innerHTML='<section class="panel"></section>';quiz(b.firstChild,shuf(P).map(w=>({ans:w,clip:'s-'+w,opts:shuf([w,...pick(P,w,2)])})),{q:'Từ nào bắt đầu bằng âm này?',ok:w=>`${w[0]}, ${w[0]}, ${w}!`,okClip:w=>'p-'+w,done:()=>finish('phonics',b)})}}
 
-function reading(){const b=head('Reading',"Beep's desk"),TX=["Hello! I'm Beep. This is my desk.","This is my book. It's blue.","This is my pencil. It's red.","What's this? Oh! It's the cat!"],Q=[['The book is blue.',1],['The pencil is green.',0],['The cat is on the desk.',1]];
+function reading(){const b=head('reading'),TX=["Hello! I'm Beep. This is my desk.","This is my book. It's blue.","This is my pencil. It's red.","What's this? Oh! It's the cat!"],Q=[['The book is blue.',1],['The pencil is green.',0],['The cat is on the desk.',1]];
  const at=(n,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${A.I[n]}</g>`;
  b.innerHTML=`<section class="panel"><svg class="scene" viewBox="0 0 800 520" role="img" aria-label="Beep đứng sau bàn. Trên bàn có sách xanh, bút chì đỏ và một con mèo."><rect width="800" height="520" fill="#DDF4FF"/><rect y="440" width="800" height="80" fill="#F7B563"/>${at('window',400,8,.78)}<g transform="translate(170 452) scale(.82)">${A.beep('rd-')}</g><path d="M90 380v110M710 380v110" stroke="${A.K}" stroke-width="26"/><rect x="40" y="330" width="720" height="56" rx="16" fill="#E9A15C" stroke="${A.K}" stroke-width="6"/>${at('book',320,152,.94)}${at('pencil',476,206,.7)}<path d="M604 330q-14-90 56-90t56 90Z" fill="#F59A3C" stroke="${A.K}" stroke-width="6"/>${at('cat',580,118,.8)}</svg>
  <div style="margin-top:12px">${TX.map((t,i)=>`<button class="line" data-i="${i}">${t}</button>`).join('')}</div><div class="row" style="margin-top:8px"><button class="btn">▶ Nghe cả bài</button></div></section>
@@ -126,7 +143,7 @@ function reading(){const b=head('Reading',"Beep's desk"),TX=["Hello! I'm Beep. T
   if(+x.dataset.v===Q[i][1]){ok.add(i);x.classList.add('good');mark(-1);stopAll();ding('ding');if(ok.size===3)later(()=>finish('reading',b.lastChild),900)}else{wiggle(x);mark(-1);say('again','q'+(i+1))}})}
 
 // ---- nghe, nói, viết ----
-function skills(){const b=head('Skills','Nghe, nói, viết');b.innerHTML='<section class="panel"></section>';
+function skills(){const b=head('skills');b.innerHTML='<section class="panel"></section>';
  quiz(b.firstChild,shuf(W10).slice(0,4).map(w=>({ans:w,clip:'its-'+w,opts:shuf([w,...pick(W10,w,2)])})),{q:'Nghe và chọn hình',ok:w=>`It's ${an(w)} ${w}.`,okClip:()=>'yes',done:speak});
  function speak(){const ws=shuf(W5).slice(0,3);let n=0,rec,stream,url;const own=new Audio();
   const off=()=>{stream?.getTracks().forEach(t=>t.stop());stream=null},quit=()=>{if(rec?.state==='recording'){rec.onstop=null;rec.stop()}off();own.pause()};
@@ -148,7 +165,7 @@ function skills(){const b=head('Skills','Nghe, nói, viết');b.innerHTML='<sect
   b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>say('n'+(+x.dataset.s+1)));
   b.querySelectorAll('[data-q]').forEach(x=>x.onclick=()=>{const i=+x.dataset.q;if(ok.has(i))return;if(+x.dataset.v===S[i][1]){ok.add(i);x.classList.add('good');ding('ding');if(ok.size===3)later(()=>finish('skills',b),900)}else{wiggle(x);say('again')}})}}
 
-function parents(){const b=head('Góc phụ huynh',"Unit 1: What's this?"),D=[['pen','bút mực','/pen/'],['pencil','bút chì','/ˈpensl/'],['rubber','cục tẩy','/ˈrʌbə/'],['ruler','thước kẻ','/ˈruːlə/'],['book','quyển sách','/bʊk/'],['bag','cái cặp','/bæɡ/'],['folder','bìa đựng tài liệu','/ˈfəʊldə/'],['door','cửa ra vào','/dɔː/'],['window','cửa sổ','/ˈwɪndəʊ/'],['bookcase','tủ sách','/ˈbʊkkeɪs/']],e=s=>`<span class="en">${s}</span>`;
+function parents(){const b=head('parents'),D=[['pen','bút mực','/pen/'],['pencil','bút chì','/ˈpensl/'],['rubber','cục tẩy','/ˈrʌbə/'],['ruler','thước kẻ','/ˈruːlə/'],['book','quyển sách','/bʊk/'],['bag','cái cặp','/bæɡ/'],['folder','bìa đựng tài liệu','/ˈfəʊldə/'],['door','cửa ra vào','/dɔː/'],['window','cửa sổ','/ˈwɪndəʊ/'],['bookcase','tủ sách','/ˈbʊkkeɪs/']],e=s=>`<span class="en">${s}</span>`;
  b.innerHTML=`<section class="panel"><h3>Hôm nay con học</h3><p>Gọi tên 10 đồ dùng, đồ vật quanh lớp. Hỏi ${e("What's this?")} (Đây là cái gì?) và trả lời ${e("It's a pen.")} (Đây là cây bút.)</p></section>
  <section class="panel"><h3>5 phút ở nhà</h3><ol><li>Giơ cây bút và hỏi ${e("What's this?")} Con đáp ${e("It's a pen.")}</li><li>Chỉ cửa ra vào hoặc cửa sổ rồi hỏi tương tự.</li><li>Đổi vai: con hỏi, ba mẹ trả lời. Thử cố tình nói sai để con sửa.</li></ol></section>
  <section class="panel"><h3>Từ và cách đọc</h3><table class="words">${D.map(d=>`<tr><td><b>${d[0]}</b><br><small>${d[2]}</small></td><td>${d[1]}</td><td style="width:54px"><button class="say" data-w="${d[0]}" aria-label="Nghe ${d[0]}">${spk}</button></td></tr>`).join('')}</table><p style="margin-top:10px"><b>rubber</b> là tiếng Anh-Anh. Tiếng Anh-Mỹ gọi là <b>eraser</b>.</p></section>
