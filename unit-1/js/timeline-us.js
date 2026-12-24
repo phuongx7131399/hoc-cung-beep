@@ -162,237 +162,710 @@
    "at": 40.172
   }
  ],
- "chant": [
-  {
-   "item": "bag",
-   "s": 2,
-   "e": 6,
-   "parts": [
+ "chants": {
+  "words": {
+   "rows": [
     {
-     "t": "What's this?",
-     "at": 2
+     "item": "pen",
+     "s": 2,
+     "e": 6,
+     "parts": [
+      {
+       "t": "Pen!",
+       "at": 2
+      },
+      {
+       "t": "Pen!",
+       "at": 3
+      },
+      {
+       "t": "It's a pen!",
+       "at": 4
+      },
+      {
+       "t": "Clap!",
+       "at": 5.5
+      }
+     ]
     },
     {
-     "t": "tap,",
-     "at": 4
+     "item": "pencil",
+     "s": 6,
+     "e": 10,
+     "parts": [
+      {
+       "t": "Pencil!",
+       "at": 6
+      },
+      {
+       "t": "Pencil!",
+       "at": 7
+      },
+      {
+       "t": "It's a pencil!",
+       "at": 8
+      },
+      {
+       "t": "Clap!",
+       "at": 9.5
+      }
+     ]
     },
     {
-     "t": "tap,",
-     "at": 4.5
+     "item": "rubber",
+     "s": 10,
+     "e": 14,
+     "parts": [
+      {
+       "t": "Eraser!",
+       "at": 10
+      },
+      {
+       "t": "Eraser!",
+       "at": 11
+      },
+      {
+       "t": "It's an eraser!",
+       "at": 12
+      },
+      {
+       "t": "Clap!",
+       "at": 13.5
+      }
+     ]
     },
     {
-     "t": "tap!",
-     "at": 5
+     "item": "ruler",
+     "s": 14,
+     "e": 18,
+     "parts": [
+      {
+       "t": "Ruler!",
+       "at": 14
+      },
+      {
+       "t": "Ruler!",
+       "at": 15
+      },
+      {
+       "t": "It's a ruler!",
+       "at": 16
+      },
+      {
+       "t": "Clap!",
+       "at": 17.5
+      }
+     ]
+    },
+    {
+     "item": "book",
+     "s": 18,
+     "e": 22,
+     "parts": [
+      {
+       "t": "Book!",
+       "at": 18
+      },
+      {
+       "t": "Book!",
+       "at": 19
+      },
+      {
+       "t": "It's a book!",
+       "at": 20
+      },
+      {
+       "t": "Clap!",
+       "at": 21.5
+      }
+     ]
     }
-   ]
+   ],
+   "dur": 23
   },
-  {
-   "item": "bag",
-   "s": 6,
-   "e": 10,
-   "parts": [
+  "song": {
+   "rows": [
     {
-     "t": "It's a bag!",
-     "at": 6
+     "item": "bag",
+     "s": 2,
+     "e": 6,
+     "parts": [
+      {
+       "t": "What's this?",
+       "at": 2
+      },
+      {
+       "t": "tap,",
+       "at": 4
+      },
+      {
+       "t": "tap,",
+       "at": 4.5
+      },
+      {
+       "t": "tap!",
+       "at": 5
+      }
+     ]
     },
     {
-     "t": "clap,",
-     "at": 8
+     "item": "bag",
+     "s": 6,
+     "e": 10,
+     "parts": [
+      {
+       "t": "It's a bag!",
+       "at": 6
+      },
+      {
+       "t": "clap,",
+       "at": 8
+      },
+      {
+       "t": "clap,",
+       "at": 8.5
+      },
+      {
+       "t": "clap!",
+       "at": 9
+      }
+     ]
     },
     {
-     "t": "clap,",
-     "at": 8.5
+     "item": "bag-open",
+     "act": "open",
+     "s": 10,
+     "e": 14,
+     "parts": [
+      {
+       "t": "Open the bag!",
+       "at": 10
+      },
+      {
+       "t": "Open,",
+       "at": 12
+      },
+      {
+       "t": "open!",
+       "at": 13
+      }
+     ]
     },
     {
-     "t": "clap!",
-     "at": 9
+     "item": "bag",
+     "act": "close",
+     "s": 14,
+     "e": 18,
+     "parts": [
+      {
+       "t": "Close the bag!",
+       "at": 14
+      },
+      {
+       "t": "Close,",
+       "at": 16
+      },
+      {
+       "t": "close!",
+       "at": 17
+      }
+     ]
+    },
+    {
+     "item": "door",
+     "s": 18,
+     "e": 22,
+     "parts": [
+      {
+       "t": "What's this?",
+       "at": 18
+      },
+      {
+       "t": "tap,",
+       "at": 20
+      },
+      {
+       "t": "tap,",
+       "at": 20.5
+      },
+      {
+       "t": "tap!",
+       "at": 21
+      }
+     ]
+    },
+    {
+     "item": "door",
+     "s": 22,
+     "e": 26,
+     "parts": [
+      {
+       "t": "It's a door!",
+       "at": 22
+      },
+      {
+       "t": "clap,",
+       "at": 24
+      },
+      {
+       "t": "clap,",
+       "at": 24.5
+      },
+      {
+       "t": "clap!",
+       "at": 25
+      }
+     ]
+    },
+    {
+     "item": "door-open",
+     "act": "open",
+     "s": 26,
+     "e": 30,
+     "parts": [
+      {
+       "t": "Open the door!",
+       "at": 26
+      },
+      {
+       "t": "Open,",
+       "at": 28
+      },
+      {
+       "t": "open!",
+       "at": 29
+      }
+     ]
+    },
+    {
+     "item": "door",
+     "act": "close",
+     "s": 30,
+     "e": 34,
+     "parts": [
+      {
+       "t": "Close the door!",
+       "at": 30
+      },
+      {
+       "t": "Close,",
+       "at": 32
+      },
+      {
+       "t": "close!",
+       "at": 33
+      }
+     ]
+    },
+    {
+     "item": "folder",
+     "s": 34,
+     "e": 38,
+     "parts": [
+      {
+       "t": "What's this?",
+       "at": 34
+      },
+      {
+       "t": "tap,",
+       "at": 36
+      },
+      {
+       "t": "tap,",
+       "at": 36.5
+      },
+      {
+       "t": "tap!",
+       "at": 37
+      }
+     ]
+    },
+    {
+     "item": "folder",
+     "s": 38,
+     "e": 42,
+     "parts": [
+      {
+       "t": "It's a folder!",
+       "at": 38
+      },
+      {
+       "t": "clap,",
+       "at": 40
+      },
+      {
+       "t": "clap,",
+       "at": 40.5
+      },
+      {
+       "t": "clap!",
+       "at": 41
+      }
+     ]
+    },
+    {
+     "item": "folder-open",
+     "act": "open",
+     "s": 42,
+     "e": 46,
+     "parts": [
+      {
+       "t": "Open the folder!",
+       "at": 42
+      },
+      {
+       "t": "Open,",
+       "at": 44
+      },
+      {
+       "t": "open!",
+       "at": 45
+      }
+     ]
+    },
+    {
+     "item": "folder",
+     "act": "close",
+     "s": 46,
+     "e": 50,
+     "parts": [
+      {
+       "t": "Close the folder!",
+       "at": 46
+      },
+      {
+       "t": "Close,",
+       "at": 48
+      },
+      {
+       "t": "close!",
+       "at": 49
+      }
+     ]
+    },
+    {
+     "item": "window",
+     "s": 50,
+     "e": 54,
+     "parts": [
+      {
+       "t": "What's this?",
+       "at": 50
+      },
+      {
+       "t": "tap,",
+       "at": 52
+      },
+      {
+       "t": "tap,",
+       "at": 52.5
+      },
+      {
+       "t": "tap!",
+       "at": 53
+      }
+     ]
+    },
+    {
+     "item": "window",
+     "s": 54,
+     "e": 58,
+     "parts": [
+      {
+       "t": "It's a window!",
+       "at": 54
+      },
+      {
+       "t": "clap,",
+       "at": 56
+      },
+      {
+       "t": "clap,",
+       "at": 56.5
+      },
+      {
+       "t": "clap!",
+       "at": 57
+      }
+     ]
+    },
+    {
+     "item": "window-open",
+     "act": "open",
+     "s": 58,
+     "e": 62,
+     "parts": [
+      {
+       "t": "Open the window!",
+       "at": 58
+      },
+      {
+       "t": "Open,",
+       "at": 60
+      },
+      {
+       "t": "open!",
+       "at": 61
+      }
+     ]
+    },
+    {
+     "item": "window",
+     "act": "close",
+     "s": 62,
+     "e": 66,
+     "parts": [
+      {
+       "t": "Close the window!",
+       "at": 62
+      },
+      {
+       "t": "Close,",
+       "at": 64
+      },
+      {
+       "t": "close!",
+       "at": 65
+      }
+     ]
+    },
+    {
+     "item": "bookcase",
+     "s": 66,
+     "e": 70,
+     "parts": [
+      {
+       "t": "What's this?",
+       "at": 66
+      },
+      {
+       "t": "tap,",
+       "at": 68
+      },
+      {
+       "t": "tap,",
+       "at": 68.5
+      },
+      {
+       "t": "tap!",
+       "at": 69
+      }
+     ]
+    },
+    {
+     "item": "bookcase",
+     "s": 70,
+     "e": 74,
+     "parts": [
+      {
+       "t": "It's a bookcase!",
+       "at": 70
+      },
+      {
+       "t": "clap,",
+       "at": 72
+      },
+      {
+       "t": "clap,",
+       "at": 72.5
+      },
+      {
+       "t": "clap!",
+       "at": 73
+      }
+     ]
     }
-   ]
+   ],
+   "dur": 75
   },
-  {
-   "item": "door",
-   "s": 10,
-   "e": 14,
-   "parts": [
+  "sounds": {
+   "rows": [
     {
-     "t": "What's this?",
-     "at": 10
+     "item": "apple",
+     "s": 2,
+     "e": 6,
+     "parts": [
+      {
+       "t": "a,",
+       "at": 2
+      },
+      {
+       "t": "a,",
+       "at": 2.5
+      },
+      {
+       "t": "apple!",
+       "at": 3
+      },
+      {
+       "t": "It's an apple!",
+       "at": 4.5
+      }
+     ]
     },
     {
-     "t": "knock,",
-     "at": 12
+     "item": "apple",
+     "s": 6,
+     "e": 10,
+     "parts": [
+      {
+       "t": "a,",
+       "at": 6
+      },
+      {
+       "t": "a,",
+       "at": 6.5
+      },
+      {
+       "t": "apple!",
+       "at": 7
+      },
+      {
+       "t": "It's an apple!",
+       "at": 8.5
+      }
+     ]
     },
     {
-     "t": "knock,",
-     "at": 12.5
+     "item": "bird",
+     "s": 10,
+     "e": 14,
+     "parts": [
+      {
+       "t": "b,",
+       "at": 10
+      },
+      {
+       "t": "b,",
+       "at": 10.5
+      },
+      {
+       "t": "bird!",
+       "at": 11
+      },
+      {
+       "t": "It's a bird!",
+       "at": 12.5
+      }
+     ]
     },
     {
-     "t": "knock!",
-     "at": 13
+     "item": "bird",
+     "s": 14,
+     "e": 18,
+     "parts": [
+      {
+       "t": "b,",
+       "at": 14
+      },
+      {
+       "t": "b,",
+       "at": 14.5
+      },
+      {
+       "t": "bird!",
+       "at": 15
+      },
+      {
+       "t": "It's a bird!",
+       "at": 16.5
+      }
+     ]
+    },
+    {
+     "item": "cat",
+     "s": 18,
+     "e": 22,
+     "parts": [
+      {
+       "t": "c,",
+       "at": 18
+      },
+      {
+       "t": "c,",
+       "at": 18.5
+      },
+      {
+       "t": "cat!",
+       "at": 19
+      },
+      {
+       "t": "It's a cat!",
+       "at": 20.5
+      }
+     ]
+    },
+    {
+     "item": "cat",
+     "s": 22,
+     "e": 26,
+     "parts": [
+      {
+       "t": "c,",
+       "at": 22
+      },
+      {
+       "t": "c,",
+       "at": 22.5
+      },
+      {
+       "t": "cat!",
+       "at": 23
+      },
+      {
+       "t": "It's a cat!",
+       "at": 24.5
+      }
+     ]
+    },
+    {
+     "item": "dog",
+     "s": 26,
+     "e": 30,
+     "parts": [
+      {
+       "t": "d,",
+       "at": 26
+      },
+      {
+       "t": "d,",
+       "at": 26.5
+      },
+      {
+       "t": "dog!",
+       "at": 27
+      },
+      {
+       "t": "It's a dog!",
+       "at": 28.5
+      }
+     ]
+    },
+    {
+     "item": "dog",
+     "s": 30,
+     "e": 34,
+     "parts": [
+      {
+       "t": "d,",
+       "at": 30
+      },
+      {
+       "t": "d,",
+       "at": 30.5
+      },
+      {
+       "t": "dog!",
+       "at": 31
+      },
+      {
+       "t": "It's a dog!",
+       "at": 32.5
+      }
+     ]
     }
-   ]
-  },
-  {
-   "item": "door",
-   "s": 14,
-   "e": 18,
-   "parts": [
-    {
-     "t": "It's a door!",
-     "at": 14
-    },
-    {
-     "t": "tick,",
-     "at": 16
-    },
-    {
-     "t": "tick,",
-     "at": 16.5
-    },
-    {
-     "t": "tock!",
-     "at": 17
-    }
-   ]
-  },
-  {
-   "item": "folder",
-   "s": 18,
-   "e": 22,
-   "parts": [
-    {
-     "t": "What's this?",
-     "at": 18
-    },
-    {
-     "t": "tap,",
-     "at": 20
-    },
-    {
-     "t": "tap,",
-     "at": 20.5
-    },
-    {
-     "t": "tap!",
-     "at": 21
-    }
-   ]
-  },
-  {
-   "item": "folder",
-   "s": 22,
-   "e": 26,
-   "parts": [
-    {
-     "t": "It's a folder!",
-     "at": 22
-    },
-    {
-     "t": "clap,",
-     "at": 24
-    },
-    {
-     "t": "clap,",
-     "at": 24.5
-    },
-    {
-     "t": "clap!",
-     "at": 25
-    }
-   ]
-  },
-  {
-   "item": "window",
-   "s": 26,
-   "e": 30,
-   "parts": [
-    {
-     "t": "What's this?",
-     "at": 26
-    },
-    {
-     "t": "knock,",
-     "at": 28
-    },
-    {
-     "t": "knock,",
-     "at": 28.5
-    },
-    {
-     "t": "knock!",
-     "at": 29
-    }
-   ]
-  },
-  {
-   "item": "window",
-   "s": 30,
-   "e": 34,
-   "parts": [
-    {
-     "t": "It's a window!",
-     "at": 30
-    },
-    {
-     "t": "tick,",
-     "at": 32
-    },
-    {
-     "t": "tick,",
-     "at": 32.5
-    },
-    {
-     "t": "tock!",
-     "at": 33
-    }
-   ]
-  },
-  {
-   "item": "bookcase",
-   "s": 34,
-   "e": 38,
-   "parts": [
-    {
-     "t": "What's this?",
-     "at": 34
-    },
-    {
-     "t": "tap,",
-     "at": 36
-    },
-    {
-     "t": "tap,",
-     "at": 36.5
-    },
-    {
-     "t": "tap!",
-     "at": 37
-    }
-   ]
-  },
-  {
-   "item": "bookcase",
-   "s": 38,
-   "e": 42,
-   "parts": [
-    {
-     "t": "It's a bookcase!",
-     "at": 38
-    },
-    {
-     "t": "clap,",
-     "at": 40
-    },
-    {
-     "t": "clap,",
-     "at": 40.5
-    },
-    {
-     "t": "clap!",
-     "at": 41
-    }
-   ]
+   ],
+   "dur": 35
   }
- ],
- "chantDur": 43
+ }
 };
