@@ -1,11 +1,11 @@
 // Sân khấu video 1080x1920. render(t) thuần theo thời gian nên web và MP4 dùng chung một nguồn.
 (function(){
-const T=window.TIMELINE,A=window.ART,L=Object.fromEntries(T.lines.map(l=>[l.id,l]));
+const A=window.ART;
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),p=(t,a,d)=>cl((t-a)/d);
 const ease=x=>1-Math.pow(1-x,3),back=x=>x<=0?0:x>=1?1:1+2.7*Math.pow(x-1,3)+1.7*Math.pow(x-1,2),mix=(a,b,x)=>a+(b-a)*x;
 const CARDS={s1:['book','ruler','pen'],s2:['rubber','pencil','bag'],s3:['ruler','rubber','book']};
 const item=(id,n)=>`<g id="${id}"><g transform="translate(-100 -100)">${A.I[n]}</g></g>`;
-function make(host){
+function make(host,T){const L=Object.fromEntries(T.lines.map(l=>[l.id,l]));
  host.innerHTML=`<svg class="stage" viewBox="0 0 1080 1920" role="img" aria-label="Video What's in the bag?">
  <rect width="1080" height="1920" fill="#BDE8FF"/><path d="M0 0h1080v1330H0Z" fill="#A9DFFB"/><g fill="#BDE8FF">${[0,1,2,3,4,5].map(i=>`<rect x="${i*200}" width="100" height="1330"/>`).join('')}</g>
  <g transform="translate(640 330) scale(1.75)">${A.I.window}</g><g transform="translate(70 360)"><rect width="330" height="22" y="180" rx="8" fill="#C98B57" stroke="${A.K}" stroke-width="6"/><g transform="translate(20 62) scale(.6)">${A.I.folder}</g><circle cx="240" cy="128" r="50" fill="#FF5E4D" stroke="${A.K}" stroke-width="6"/><path d="M192 116q48 30 96 0" fill="none" stroke="#fff" stroke-width="12"/></g>
@@ -66,7 +66,7 @@ function make(host){
   if(key!==subKey){subKey=key;const l=L[key];if(l){E['v-subt'].textContent=l.text;const w=Math.max(300,l.text.length*32+130);E['v-subbg'].setAttribute('x',-w/2);E['v-subbg'].setAttribute('width',w);E['v-subbg'].setAttribute('fill',{mina:'#FFE9A8',beep:'#C4F3EF',both:'#fff',cat:'#FFD9B0'}[l.who])}}
   set('v-sub',540,1400,1,0,key?1:0);
   // thẻ trả lời
-  if(stop){if(cardKey!==stop.line){cardKey=stop.line;cards.forEach((e,i)=>{const n=CARDS[stop.line][i];e.dataset.item=n;e.setAttribute('aria-label',n);e.querySelector('.vci').innerHTML=A.I[n]})}
+  if(stop){if(cardKey!==stop.line){cardKey=stop.line;cards.forEach((e,i)=>{const n=CARDS[stop.line][i];e.dataset.item=n;e.setAttribute('aria-label',n==='rubber'&&/eraser/.test(L.s2.text)?'eraser':n);e.querySelector('.vci').innerHTML=A.I[n]})}
    const out=p(t,stop.at+.02,.3);cards.forEach((e,i)=>{const right=e.dataset.item===stop.ans,s=back(p(t,L[stop.line].s-.1+i*.09,.35))*(1-(right?p(t,stop.at+.15,.2):out)),w=o.wrong===i?Math.sin(c*40)*7:0;e.setAttribute('transform',`translate(${200+i*340} 1645) rotate(${w}) scale(${Math.max(.001,s*(right&&out>0?1.15:1))})`)})}
   E['v-cards'].style.display=stop?'':'none';
   const cd=o.count&&o.hold>0?Math.min(3,1+Math.floor(o.hold)):0;if(cd)E['v-count'].lastElementChild.textContent=4-cd;set('v-count',540,1180,cd?1+.25*(1-(o.hold%1)):0,0,cd?1:0);
@@ -75,5 +75,5 @@ function make(host){
  }
  render(0);return {render,cards,svg:host.firstChild};
 }
-window.Stage={make,L};
+window.Stage={make};
 })();
