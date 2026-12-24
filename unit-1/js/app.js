@@ -47,10 +47,10 @@ function head(title,sub,cur){
 function lesson(l,s){const L=LESSONS[l],b=head(`Lesson ${l+1}: ${L[0]}`,`Sách trang ${L[1]} · Bước ${s+1}/${L[6].length}`,l);
  const nv=document.createElement('nav');nv.className='steps';nv.setAttribute('aria-label','Các bước');nv.innerHTML=L[6].map((x,i)=>`<button${i===s?' aria-current="step"':''} class="${ok(l,i)?'ok':''}"><i>${ok(l,i)?'✓':i+1}</i>${x[0]}</button>`).join('');b.before(nv);
  [...nv.children].forEach((x,i)=>x.onclick=()=>goto(l,i));nv.children[s].scrollIntoView({block:'nearest',inline:'center'});scrollTo(0,0);
- const mark=()=>{save(l+1+'-'+(s+1));const x=nv.children[s];x.classList.add('ok');x.firstChild.textContent='✓'},n=()=>L[6][s+1]?[l,s+1]:nextFrom(l,s);
+ const mark=()=>{save(l+1+'-'+(s+1));const x=nv.children[s];x.classList.add('ok');x.firstChild.textContent='✓'},n=()=>L[6][s+1]?[l,s+1]:nextFrom(l,s)||(LESSONS[l+1]?[l+1,0]:null);
  const next=()=>{mark();const x=n();x?goto(...x):nav('home')};
  // hết trò chơi: khen rồi mời sang bước sau
- const win=()=>{mark();ding('ding');const x=n(),all=!nextFrom(l,s);
+ const win=()=>{const again=!nextFrom(l,s);mark();ding('ding');const x=n(),all=!again&&!nextFrom(l,s);
   b.innerHTML=`<section class="panel finish pop">${A.face('beep')}<h3>Great job!</h3>${all?'<p>Bé đã xong cả Unit 1 rồi!</p>':full(l)?`<p>Bé đã xong Lesson ${l+1}!</p>`:''}<div class="row"><button class="btn alt" data-a>Làm lại</button><button class="btn" data-n>${!x||all?'Về trang chính':x[0]===l?'Tiếp: '+L[6][x[1]][0]:`Tiếp: Lesson ${x[0]+1}`}</button></div></section>`;
   b.querySelector('[data-a]').onclick=()=>goto(l,s);b.querySelector('[data-n]').onclick=()=>!x||all?nav('home'):goto(...x);b.querySelector('[data-n]').focus({preventScroll:true});b.scrollIntoView({block:'nearest'});later(()=>say('great'),500)};
  L[6][s][1](b,win,next)}
