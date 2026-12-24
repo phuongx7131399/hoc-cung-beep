@@ -189,20 +189,20 @@
      ]
     },
     {
-     "item": "pencil",
+     "item": "rubber",
      "s": 6,
      "e": 10,
      "parts": [
       {
-       "t": "Pencil!",
+       "t": "Rubber!",
        "at": 6
       },
       {
-       "t": "Pencil!",
+       "t": "Rubber!",
        "at": 7
       },
       {
-       "t": "It's a pencil!",
+       "t": "It's a rubber!",
        "at": 8
       },
       {
@@ -212,20 +212,20 @@
      ]
     },
     {
-     "item": "rubber",
+     "item": "pencil",
      "s": 10,
      "e": 14,
      "parts": [
       {
-       "t": "Rubber!",
+       "t": "Pencil!",
        "at": 10
       },
       {
-       "t": "Rubber!",
+       "t": "Pencil!",
        "at": 11
       },
       {
-       "t": "It's a rubber!",
+       "t": "It's a pencil!",
        "at": 12
       },
       {
